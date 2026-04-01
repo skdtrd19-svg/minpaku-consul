@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>民泊コンサルティング | 開業から運営まで完全サポート</title>
+<style>
+  /* ─── リセット & 基本 ─────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy:      #1A3E5C;
+    --navy-dark: #0F2438;
+    --gold:      #C8954A;
+    --gold-lt:   #E5B97C;
+    --cream:     #F8F2E8;
+    --cream-dk:  #E0D4C0;
+    --white:     #FFFFFF;
+    --text:      #2C2C2C;
+    --text-l:    #6B6B6B;
+    --sage:      #7BA69A;
+    --radius:    8px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic Pro", "Yu Gothic", "Meiryo", sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+  }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ─── ナビゲーション ───────────────────────── */
+  #nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    background: rgba(15,36,56,.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    transition: box-shadow .3s;
+  }
+  #nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.35); }
+  .nav-logo {
+    font-size: 1.1rem; font-weight: 700; color: var(--white);
+    letter-spacing: .04em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    color: #c5d6e2; font-size: .88rem; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--white);
+    padding: .42rem 1.1rem; border-radius: 4px;
+    font-size: .88rem; font-weight: 700;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+  /* ─── HERO ─────────────────────────────────── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, #1a3e5c 60%, #0d4f5c 100%);
+    overflow: hidden;
+    padding: 80px 2rem 4rem;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      repeating-linear-gradient(
+        45deg, rgba(200,149,74,.04) 0, rgba(200,149,74,.04) 1px,
+        transparent 1px, transparent 60px
+      );
+  }
+  .hero-inner {
+    position: relative; max-width: 900px; margin: 0 auto; text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-size: .78rem; letter-spacing: .12em; padding: .3rem .9rem;
+    border-radius: 3px; margin-bottom: 1.6rem;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900; color: var(--white);
+    line-height: 1.25; letter-spacing: .02em;
+    margin-bottom: 1rem;
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #adbfcc; margin-bottom: 2.4rem; line-height: 1.8;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--white);
+    padding: .85rem 2rem; border-radius: 5px;
+    font-size: 1rem; font-weight: 700;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(200,149,74,.35);
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,149,74,.45); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,.5); color: var(--white);
+    padding: .83rem 2rem; border-radius: 5px;
+    font-size: 1rem; font-weight: 700;
+    transition: border-color .2s, transform .15s;
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 3.5rem; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+  .hero-stat .lbl { font-size: .8rem; color: #7a9fbb; margin-top: .2rem; }
+  .hero-scroll {
+    position: absolute; bottom: 1.8rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    color: rgba(255,255,255,.4); font-size: .72rem; letter-spacing: .1em;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(200,149,74,.7), transparent);
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ─── セクション共通 ────────────────────────── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-label {
+    font-size: .75rem; letter-spacing: .15em; color: var(--gold);
+    font-weight: 700; text-transform: uppercase; margin-bottom: .6rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 900; color: var(--navy-dark);
+    line-height: 1.3; margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1rem; color: var(--text-l); max-width: 640px;
+    line-height: 1.85; margin-bottom: 3rem;
+  }
+  .divider {
+    width: 48px; height: 3px; background: var(--gold);
+    margin: 1rem 0 1.8rem; border-radius: 2px;
+  }
+
+  /* ─── サービス概要 (2カード) ────────────────── */
+  #services { background: var(--navy-dark); }
+  #services .section-title { color: var(--white); }
+  #services .section-desc  { color: #adbfcc; }
+  #services .section-label { color: var(--gold); }
+  .services-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  @media(max-width:700px){ .services-grid{ grid-template-columns:1fr; } }
+  .service-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius);
+    padding: 2.2rem;
+    transition: transform .25s, box-shadow .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, var(--gold));
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+  .service-card.sage-accent { --card-accent: var(--sage); }
+  .service-num {
+    font-size: .75rem; letter-spacing: .15em; font-weight: 700;
+    color: var(--card-accent, var(--gold)); margin-bottom: .7rem;
+  }
+  .service-card h3 { font-size: 1.5rem; color: var(--white); margin-bottom: .5rem; line-height: 1.3; }
+  .service-tag {
+    display: inline-block; font-size: .72rem; padding: .2rem .6rem;
+    border-radius: 3px; background: rgba(255,255,255,.08); color: #adbfcc;
+    margin-bottom: 1rem;
+  }
+  .service-card p { color: #8dafc4; font-size: .95rem; line-height: 1.8; }
+  .service-card ul { list-style: none; margin-top: 1rem; }
+  .service-card ul li {
+    color: #c5d6e2; font-size: .92rem; padding: .35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    display: flex; align-items: baseline; gap: .5rem;
+  }
+  .service-card ul li::before { content: '›'; color: var(--card-accent, var(--gold)); font-size: 1.1rem; }
+
+  /* ─── フルサポートフロー ────────────────────── */
+  #flow { background: var(--cream); }
+  .flow-steps {
+    display: grid; grid-template-columns: repeat(6,1fr); gap: .8rem;
+    margin-top: 2.5rem;
+  }
+  @media(max-width:900px){ .flow-steps{ grid-template-columns: repeat(3,1fr); } }
+  @media(max-width:500px){ .flow-steps{ grid-template-columns: repeat(2,1fr); } }
+  .flow-step {
+    text-align: center; position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '›';
+    position: absolute; right: -6px; top: 28px;
+    font-size: 1.4rem; color: var(--gold); font-weight: 900;
+  }
+  @media(max-width:900px){ .flow-step:nth-child(3)::after, .flow-step:nth-child(6)::after { display:none; } }
+  .flow-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto .7rem;
+    font-size: 1.1rem; font-weight: 900; color: var(--white);
+    background: var(--navy);
+  }
+  .flow-step:last-child .flow-circle { background: var(--gold); }
+  .flow-step-title { font-size: .88rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+  .flow-step-desc  { font-size: .76rem; color: var(--text-l); line-height: 1.6; }
+  .flow-tagline {
+    margin-top: 2.5rem;
+    background: var(--navy); color: var(--gold);
+    padding: 1rem 2rem; border-radius: var(--radius);
+    text-align: center; font-size: 1rem; font-weight: 700;
+  }
+
+  /* ─── フルサポート対応範囲 ──────────────────── */
+  #coverage { background: var(--white); }
+  .coverage-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  @media(max-width:600px){ .coverage-grid{ grid-template-columns:1fr; } }
+  .coverage-card {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 1.6rem; border-left: 4px solid var(--gold);
+  }
+  .coverage-card h4 { font-size: 1.05rem; color: var(--navy); margin-bottom: .8rem; }
+  .coverage-card ul { list-style: none; }
+  .coverage-card ul li {
+    font-size: .92rem; color: var(--text); padding: .28rem 0;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .coverage-card ul li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+  /* ─── アドバイス・伴走 ──────────────────────── */
+  #advisory { background: var(--cream); }
+  .advisory-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  @media(max-width:700px){ .advisory-inner{ grid-template-columns:1fr; } }
+  .advisory-targets h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 1rem; font-weight: 700; }
+  .target-list { list-style: none; }
+  .target-list li {
+    display: flex; gap: .7rem; align-items: flex-start;
+    padding: .65rem 0; border-bottom: 1px solid var(--cream-dk);
+    font-size: .95rem; color: var(--text);
+  }
+  .target-list li .icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gold); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem; font-weight: 900; flex-shrink: 0; margin-top: .15rem;
+  }
+  .advisory-menu {
+    background: var(--navy);
+    border-radius: var(--radius); padding: 1.8rem;
+  }
+  .advisory-menu h3 { font-size: 1.05rem; color: var(--gold); margin-bottom: 1.2rem; font-weight: 700; }
+  .menu-item {
+    padding: .9rem 0; border-bottom: 1px solid rgba(255,255,255,.07);
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: .6rem;
+  }
+  .menu-item-body .title { font-size: .95rem; font-weight: 700; color: var(--white); }
+  .menu-item-body .desc  { font-size: .82rem; color: #7a9fbb; margin-top: .15rem; }
+
+  /* ─── 料金プラン ──────────────────────────── */
+  #pricing { background: var(--white); }
+  .pricing-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  @media(max-width:700px){ .pricing-grid{ grid-template-columns:1fr; } }
+  .pricing-card {
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  }
+  .pricing-card.dark { background: var(--navy-dark); }
+  .pricing-card.light { background: var(--white); border: 2px solid var(--cream-dk); }
+  .pricing-head {
+    padding: 1.6rem 2rem 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .pricing-card.light .pricing-head { border-bottom: 1px solid var(--cream-dk); }
+  .pricing-tag {
+    font-size: .7rem; letter-spacing: .15em; font-weight: 700;
+    color: var(--gold); margin-bottom: .4rem;
+  }
+  .pricing-card.light .pricing-tag { color: var(--sage); }
+  .pricing-card h3 { font-size: 1.3rem; font-weight: 900; color: var(--white); }
+  .pricing-card.light h3 { color: var(--navy); }
+  .pricing-price {
+    font-size: 2.2rem; font-weight: 900; color: var(--white);
+    margin-top: .6rem; line-height: 1;
+  }
+  .pricing-card.light .pricing-price { color: var(--navy); }
+  .pricing-price span { font-size: .85rem; font-weight: 400; opacity: .7; }
+  .pricing-body { padding: 1.6rem 2rem; }
+  .pricing-items { list-style: none; }
+  .pricing-items li {
+    display: flex; align-items: flex-start; gap: .6rem;
+    font-size: .9rem; color: #c5d6e2; padding: .4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .pricing-card.light .pricing-items li { color: var(--text); border-bottom: 1px solid var(--cream-dk); }
+  .pricing-items li::before { content: '✓'; color: var(--gold); font-weight: 900; flex-shrink: 0; }
+  .pricing-card.light .pricing-items li::before { color: var(--sage); }
+  .pricing-note { font-size: .78rem; color: #7a9fbb; margin-top: 1rem; }
+  .pricing-card.light .pricing-note { color: var(--text-l); }
+  /* advisory sub-plans */
+  .sub-plan {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--cream); border-radius: 6px;
+    padding: .75rem 1rem; margin-bottom: .7rem;
+  }
+  .sub-plan .name { font-size: .93rem; font-weight: 700; color: var(--navy); }
+  .sub-plan .price { font-size: 1rem; font-weight: 900; color: var(--gold); }
+
+  /* ─── 強み ──────────────────────────────────── */
+  #strengths { background: var(--cream); }
+  .strengths-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  }
+  @media(max-width:800px){ .strengths-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:480px){ .strengths-grid{ grid-template-columns:1fr; } }
+  .strength-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .strength-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .strength-num { font-size: 1.5rem; font-weight: 900; color: var(--gold); margin-bottom: .5rem; font-family: Georgia, serif; }
+  .strength-card h4 { font-size: 1rem; color: var(--navy); font-weight: 700; margin-bottom: .5rem; line-height: 1.4; }
+  .strength-card p { font-size: .88rem; color: var(--text-l); line-height: 1.75; }
+
+  /* ─── FAQ ────────────────────────────────────── */
+  #faq { background: var(--white); }
+  .faq-list { max-width: 760px; }
+  .faq-item {
+    border-bottom: 1px solid var(--cream-dk);
+  }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none;
+    cursor: pointer;
+    padding: 1.1rem 0;
+    font-size: .97rem; font-weight: 700; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    font-family: inherit;
+  }
+  .faq-q .arrow {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--gold); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .85rem; flex-shrink: 0;
+    transition: transform .3s;
+  }
+  .faq-item.open .faq-q .arrow { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height .4s ease;
+  }
+  .faq-a-inner { padding: 0 0 1.1rem; font-size: .93rem; color: var(--text-l); line-height: 1.85; }
+
+  /* ─── お問い合わせ ────────────────────────── */
+  #contact { background: var(--navy-dark); }
+  #contact .section-label { color: var(--gold); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-desc  { color: #adbfcc; }
+  #contact .divider { background: var(--gold); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start;
+  }
+  @media(max-width:750px){ .contact-inner{ grid-template-columns:1fr; } }
+  .contact-info { }
+  .contact-block {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: var(--radius); padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .contact-block .label { font-size: .72rem; letter-spacing: .12em; color: var(--gold); font-weight: 700; margin-bottom: .3rem; }
+  .contact-block .value { font-size: 1rem; color: var(--white); font-weight: 700; }
+  .contact-block .sub   { font-size: .78rem; color: #7a9fbb; margin-top: .15rem; }
+  .contact-form { }
+  .form-row { margin-bottom: 1.1rem; }
+  .form-row label {
+    display: block; font-size: .82rem; color: #adbfcc;
+    margin-bottom: .35rem; font-weight: 700;
+  }
+  .form-row input, .form-row select, .form-row textarea {
+    width: 100%; padding: .7rem 1rem;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 5px; color: var(--white); font-size: .95rem;
+    font-family: inherit;
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-row input::placeholder, .form-row textarea::placeholder { color: rgba(255,255,255,.25); }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-row select { cursor: pointer; appearance: none; }
+  .form-row select option { background: var(--navy-dark); color: var(--white); }
+  .form-row textarea { resize: vertical; min-height: 120px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:500px){ .form-grid{ grid-template-columns:1fr; } }
+  .btn-submit {
+    width: 100%; padding: .9rem;
+    background: var(--gold); color: var(--white); border: none;
+    border-radius: 5px; font-size: 1rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(200,149,74,.3);
+  }
+  .btn-submit:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,149,74,.4); }
+
+  /* ─── フッター ───────────────────────────── */
+  footer {
+    background: #060f18;
+    color: #4a6a80; text-align: center;
+    padding: 2rem; font-size: .82rem;
+  }
+  footer a { color: var(--gold); }
+
+  /* ─── アニメーション ─────────────────────── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ─── スクロールトップ ───────────────────── */
+  #back-top {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; cursor: pointer; opacity: 0;
+    transition: opacity .3s, transform .2s;
+    box-shadow: 0 4px 14px rgba(200,149,74,.45);
+    border: none;
+  }
+  #back-top.show { opacity: 1; }
+  #back-top:hover { transform: translateY(-3px); }
+</style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav id="nav">
+  <div class="nav-logo">民泊<span>コンサル</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#flow">開業フロー</a></li>
+    <li><a href="#advisory">伴走コンサル</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">無料相談</a>
+</nav>
+
+<!-- ヒーロー -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">民泊開業・運営 完全サポート</div>
+    <h1 class="hero-title">
+      鍵を受け取るだけで、<br>
+      <span class="gold">民泊オーナー</span>になれる。
+    </h1>
+    <p class="hero-subtitle">
+      物件探し・役所申請・インテリア手配・OTA登録まで<br>
+      すべてプロにおまかせ。あなたの民泊開業を一気通貫でサポートします。
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">無料相談を予約する</a>
+      <a href="#services" class="btn-outline">サービスを見る</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">約20万件</div>
+        <div class="lbl">全国の民泊届出件数</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">3,688万人</div>
+        <div class="lbl">2024年 訪日外国人数</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">月30〜50万円</div>
+        <div class="lbl">都市部の平均収益目安</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- 2つのサービス -->
+<section id="services">
+  <div class="container">
+    <p class="section-label fade-in">OUR SERVICES</p>
+    <h2 class="section-title fade-in">2つのサービスライン</h2>
+    <p class="section-desc fade-in">
+      「すべて任せたい」方にも「自分でやってみたい」方にも、
+      最適なサポートをご用意しています。
+    </p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-num">SERVICE 01</div>
+        <h3>民泊開業<br>フルサポート</h3>
+        <div class="service-tag">ターンキーサービス</div>
+        <p>物件探しから申請・内装・OTA登録まですべてを代行。オーナーは鍵を受け取るだけで開業できる状態にします。</p>
+        <ul>
+          <li>物件選定・収益シミュレーション</li>
+          <li>住宅宿泊事業法の届出代行</li>
+          <li>インテリア・備品手配</li>
+          <li>Airbnb等 OTA掲載代行</li>
+          <li>最短2〜3ヶ月で開業</li>
+        </ul>
+      </div>
+      <div class="service-card sage-accent fade-in">
+        <div class="service-num" style="color:var(--sage)">SERVICE 02</div>
+        <h3>民泊コンサル<br>アドバイス・伴走</h3>
+        <div class="service-tag">伴走型サポート</div>
+        <p>自分でやりたい方を専門家がサポート。疑問点の解消から申請書類のチェックまで、開業・運営を継続的に伴走します。</p>
+        <ul>
+          <li>個別コンサルセッション</li>
+          <li>申請書類チェック・提出サポート</li>
+          <li>月次定期面談プラン</li>
+          <li>OTA最適化アドバイス</li>
+          <li>初回相談は無料</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 開業フロー -->
+<section id="flow">
+  <div class="container">
+    <p class="section-label fade-in">SERVICE 01 — PROCESS</p>
+    <h2 class="section-title fade-in">フルサポート 開業フロー</h2>
+    <div class="divider fade-in"></div>
+    <p class="section-desc fade-in">
+      6つのステップを経て、スムーズな民泊開業を実現します。
+      すべての工程をプロが代行するため、オーナーのご負担は最小限です。
+    </p>
+    <div class="flow-steps">
+      <div class="flow-step fade-in">
+        <div class="flow-circle">01</div>
+        <div class="flow-step-title">物件探し</div>
+        <div class="flow-step-desc">希望エリア・予算に合わせた物件をご提案</div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-circle">02</div>
+        <div class="flow-step-title">収支試算</div>
+        <div class="flow-step-desc">収益シミュレーションを作成し投資判断をサポート</div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-circle">03</div>
+        <div class="flow-step-title">役所申請</div>
+        <div class="flow-step-desc">住宅宿泊事業法の届出を代行</div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-circle">04</div>
+        <div class="flow-step-title">内装手配</div>
+        <div class="flow-step-desc">家具・家電・備品の調達と設置</div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-circle">05</div>
+        <div class="flow-step-title">OTA登録</div>
+        <div class="flow-step-desc">Airbnb等への掲載・写真撮影代行</div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-circle">06</div>
+        <div class="flow-step-title">引き渡し</div>
+        <div class="flow-step-desc">稼働スタート準備完了</div>
+      </div>
+    </div>
+    <div class="flow-tagline fade-in">
+      すべての工程をプロが代行。オーナーは鍵を受け取るだけで民泊運営がスタートできます。
+    </div>
+  </div>
+</section>
+
+<!-- 対応範囲 -->
+<section id="coverage">
+  <div class="container">
+    <p class="section-label fade-in">SERVICE 01 — SCOPE</p>
+    <h2 class="section-title fade-in">フルサポート 対応範囲</h2>
+    <div class="divider fade-in"></div>
+    <div class="coverage-grid">
+      <div class="coverage-card fade-in">
+        <h4>物件選定</h4>
+        <ul>
+          <li>エリアリサーチ・市場調査</li>
+          <li>収益シミュレーション作成</li>
+          <li>オーナー向け物件提案・内見同行</li>
+        </ul>
+      </div>
+      <div class="coverage-card fade-in">
+        <h4>法務・行政手続き</h4>
+        <ul>
+          <li>住宅宿泊事業法の届出代行</li>
+          <li>消防設備確認・対応</li>
+          <li>近隣説明書類の作成</li>
+        </ul>
+      </div>
+      <div class="coverage-card fade-in">
+        <h4>内装・設備</h4>
+        <ul>
+          <li>インテリアコーディネート</li>
+          <li>家具・家電・備品の調達</li>
+          <li>清掃・チェックイン導線設計</li>
+        </ul>
+      </div>
+      <div class="coverage-card fade-in">
+        <h4>集客・OTA設定</h4>
+        <ul>
+          <li>Airbnb / じゃらん等への掲載</li>
+          <li>写真撮影・プロフィール作成</li>
+          <li>初期価格設定・レビュー対策</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- アドバイス・伴走コンサル -->
+<section id="advisory">
+  <div class="container">
+    <p class="section-label fade-in">SERVICE 02</p>
+    <h2 class="section-title fade-in">アドバイス・伴走コンサルティング</h2>
+    <div class="divider fade-in" style="background:var(--sage)"></div>
+    <p class="section-desc fade-in">
+      「自分でやってみたいけど、専門的なことはわからない」という方を、
+      現役オーナーのプロが丁寧にサポートします。
+    </p>
+    <div class="advisory-inner fade-in">
+      <div class="advisory-targets">
+        <h3>こんな方におすすめ</h3>
+        <ul class="target-list">
+          <li><span class="icon">✓</span>民泊を始めたいが何から始めれば良いかわからない</li>
+          <li><span class="icon">✓</span>自分でできることはやりたいが、専門知識の壁がある</li>
+          <li><span class="icon">✓</span>申請や手続きで詰まっている</li>
+          <li><span class="icon">✓</span>運営開始後も相談できる人が欲しい</li>
+          <li><span class="icon">✓</span>コストを抑えながらプロのアドバイスを受けたい</li>
+        </ul>
+      </div>
+      <div class="advisory-menu">
+        <h3>サービスメニュー</h3>
+        <div class="menu-item">
+          <div class="menu-dot"></div>
+          <div class="menu-item-body">
+            <div class="title">初回相談（無料）</div>
+            <div class="desc">現状ヒアリング・方向性の整理</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-dot"></div>
+          <div class="menu-item-body">
+            <div class="title">個別コンサルセッション</div>
+            <div class="desc">1回60分 / オンラインまたは対面</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-dot"></div>
+          <div class="menu-item-body">
+            <div class="title">申請サポート</div>
+            <div class="desc">書類チェック・提出アドバイス</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-dot"></div>
+          <div class="menu-item-body">
+            <div class="title">月次伴走プラン</div>
+            <div class="desc">定期面談＋チャット無制限サポート</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-dot"></div>
+          <div class="menu-item-body">
+            <div class="title">OTA最適化サポート</div>
+            <div class="desc">掲載改善・価格戦略アドバイス</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section id="pricing">
+  <div class="container">
+    <p class="section-label fade-in">PRICING</p>
+    <h2 class="section-title fade-in">料金プラン</h2>
+    <div class="divider fade-in"></div>
+    <p class="section-desc fade-in">まずは無料相談から。現状をお伺いした上で最適なプランをご提案します。</p>
+    <div class="pricing-grid">
+      <!-- フルサポート -->
+      <div class="pricing-card dark fade-in">
+        <div class="pricing-head">
+          <div class="pricing-tag">SERVICE 01</div>
+          <h3>フルサポートプラン</h3>
+          <div class="pricing-price">¥500,000〜<span>（物件・エリアにより変動）</span></div>
+        </div>
+        <div class="pricing-body">
+          <ul class="pricing-items">
+            <li>物件選定〜申請〜内装〜OTA登録まで一括</li>
+            <li>完全おまかせ・最短2〜3ヶ月で開業</li>
+            <li>開業後フォローアップ1ヶ月付き</li>
+            <li>初回無料相談あり</li>
+          </ul>
+          <p class="pricing-note">※ 物件の状況・エリア・規模により変動します。詳細はご相談ください。</p>
+        </div>
+      </div>
+      <!-- アドバイス -->
+      <div class="pricing-card light fade-in">
+        <div class="pricing-head">
+          <div class="pricing-tag">SERVICE 02</div>
+          <h3>アドバイス・伴走プラン</h3>
+        </div>
+        <div class="pricing-body">
+          <div class="sub-plan">
+            <div class="name">単発セッション</div>
+            <div class="price">¥20,000 / 回</div>
+          </div>
+          <div class="sub-plan">
+            <div class="name">月次伴走プラン</div>
+            <div class="price">¥50,000 / 月</div>
+          </div>
+          <div class="sub-plan">
+            <div class="name">開業完全伴走</div>
+            <div class="price">¥150,000〜</div>
+          </div>
+          <p class="pricing-note">※ 初回相談は無料です。まずはお気軽にご連絡ください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 強み -->
+<section id="strengths">
+  <div class="container">
+    <p class="section-label fade-in">WHY CHOOSE US</p>
+    <h2 class="section-title fade-in">私たちが選ばれる理由</h2>
+    <div class="divider fade-in"></div>
+    <div class="strengths-grid">
+      <div class="strength-card fade-in">
+        <div class="strength-num">01</div>
+        <h4>現役民泊オーナーによるリアルな知見</h4>
+        <p>実際に民泊を運営しているからこそわかる、現場のノウハウと最新情報をご提供します。</p>
+      </div>
+      <div class="strength-card fade-in">
+        <div class="strength-num">02</div>
+        <h4>開業まで一気通貫</h4>
+        <p>物件探しから申請・内装・OTA登録まで、窓口はひとつ。複数業者を探す手間がありません。</p>
+      </div>
+      <div class="strength-card fade-in">
+        <div class="strength-num">03</div>
+        <h4>最短2〜3ヶ月で開業実現</h4>
+        <p>経験豊富なチームによるスムーズな進行で、最速での開業をサポートします。</p>
+      </div>
+      <div class="strength-card fade-in">
+        <div class="strength-num">04</div>
+        <h4>地域の法規制に精通</h4>
+        <p>民泊新法・条例・消防法など複雑な規制を熟知。地域ごとの適切な対応が可能です。</p>
+      </div>
+      <div class="strength-card fade-in">
+        <div class="strength-num">05</div>
+        <h4>開業後も継続サポート</h4>
+        <p>開業してからが本番。OTA運用・価格戦略・トラブル対応まで長期的にサポートします。</p>
+      </div>
+      <div class="strength-card fade-in">
+        <div class="strength-num">06</div>
+        <h4>完全個別対応プラン設計</h4>
+        <p>物件の状況・オーナーの目標に合わせてオーダーメイドでプランをご提案します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label fade-in">FAQ</p>
+    <h2 class="section-title fade-in">よくあるご質問</h2>
+    <div class="divider fade-in"></div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <button class="faq-q">
+          民泊を始めるのに物件を所有していなくてもいいですか？
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">はい、問題ありません。賃貸物件でも民泊として運営することが可能です（大家さんの許可が必要な場合があります）。物件探しの段階からサポートしますので、まずはご相談ください。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          開業までどのくらいの期間がかかりますか？
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">フルサポートプランでは、物件の状況にもよりますが最短2〜3ヶ月での開業実績があります。物件の選定から申請完了まで迅速に対応します。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          住宅宿泊事業法（民泊新法）の届出は難しいですか？
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">書類の準備や役所とのやり取りが必要で、初めての方には複雑に感じることも多いです。フルサポートプランでは届出を全て代行します。アドバイスプランでもステップごとに丁寧にサポートします。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          どのエリアに対応していますか？
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">全国対応可能です（一部エリアは要相談）。特に大都市圏・観光地周辺は豊富な実績がございます。オンラインでのサポートも可能ですので、地方の物件もお気軽にご相談ください。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          開業後の運営サポートはありますか？
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">はい。フルサポートプランには開業後1ヶ月のフォローアップが含まれます。また、月次伴走プランへの移行も可能です。OTA評価の改善・価格戦略・トラブル対応など、開業後もしっかりサポートします。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          まず相談だけしたいのですが可能ですか？
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">もちろんです！初回相談は無料です。現状のお悩みやご希望をお聞きして、最適なサービスをご提案します。ご契約の義務は一切ありません。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label fade-in">CONTACT</p>
+    <h2 class="section-title fade-in">まずは無料相談から</h2>
+    <div class="divider fade-in"></div>
+    <p class="section-desc fade-in">
+      お気軽にご連絡ください。現状をお伺いし、最適なサービスをご提案します。<br>
+      ご契約の義務は一切ありません。
+    </p>
+    <div class="contact-inner">
+      <div class="contact-info fade-in">
+        <div class="contact-block">
+          <div class="label">TEL</div>
+          <div class="value">000-0000-0000</div>
+          <div class="sub">平日 9:00〜18:00</div>
+        </div>
+        <div class="contact-block">
+          <div class="label">EMAIL</div>
+          <div class="value">info@minpaku-consul.jp</div>
+          <div class="sub">24時間受付</div>
+        </div>
+        <div class="contact-block">
+          <div class="label">ONLINE MEETING</div>
+          <div class="value">Zoom / Google Meet</div>
+          <div class="sub">全国対応・無料</div>
+        </div>
+      </div>
+      <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="form-row">
+            <label>お名前 *</label>
+            <input type="text" placeholder="山田 太郎" required>
+          </div>
+          <div class="form-row">
+            <label>電話番号</label>
+            <input type="tel" placeholder="090-0000-0000">
+          </div>
+        </div>
+        <div class="form-row">
+          <label>メールアドレス *</label>
+          <input type="email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-row">
+          <label>ご興味のあるサービス</label>
+          <select>
+            <option value="">選択してください</option>
+            <option>民泊開業フルサポート</option>
+            <option>アドバイス・伴走コンサル</option>
+            <option>どちらか検討中</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>お問い合わせ内容</label>
+          <textarea placeholder="現在の状況やご質問をお気軽にご記入ください。"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">無料相談を申し込む →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <p>© 2026 民泊コンサルティングサービス. All Rights Reserved.</p>
+  <p style="margin-top:.4rem">
+    <a href="#services">サービス</a> &nbsp;|&nbsp;
+    <a href="#pricing">料金</a> &nbsp;|&nbsp;
+    <a href="#contact">お問い合わせ</a>
+  </p>
+</footer>
+
+<!-- スクロールトップ -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // ─── ナビスクロール ─────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // ─── フェードイン ────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ─── FAQ アコーディオン ─────────────────────
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const ans  = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      // すべて閉じる
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      // クリックしたものを開く
+      if (!isOpen) {
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ─── フォーム送信（デモ） ────────────────────
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '送信しました！ご連絡をお待ちください。';
+    btn.disabled = true;
+    btn.style.background = '#3d7a5f';
+  }
+
+  // ─── スムーズスクロール（ナビリンク）──────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 64;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
